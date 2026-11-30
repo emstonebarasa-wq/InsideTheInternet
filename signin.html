@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | Inside the Internet</title>
+
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                INSIDE <span>THE INTERNET</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#topics">Topics</a></li>
+                <li><a href="index.html#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="signin-page">
+
+        <div class="signin-card">
+
+            <p class="section-label">WELCOME BACK</p>
+
+            <h1>Sign In</h1>
+
+            <p class="signin-description">
+                Access your digital learning experience.
+            </p>
+
+            <form id="signin-form">
+
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your username"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Sign In →</button>
+
+            </form>
+
+            <p id="signin-message"></p>
+
+            <a href="index.html" class="back-link">
+                ← Back to Homepage
+            </a>
+
+           
+
+        </div>
+
+    </main>
+
+    <script src="signin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Quiz | Inside the Internet</title>
+    <link rel="stylesheet" href="style.css?v=5">
+</head>
+
+<body>
+    <header class="navbar">
+        <a class="logo" href="index.html">Inside <span>the Internet</span></a>
+
+        <nav aria-label="Main navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#topics">Topics</a></li>
+                <li><a href="quiz.html" aria-current="page">Quiz</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="signin.html" class="signin-link">Sign In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="quiz-section">
+            <div class="section-heading">
+                <p class="section-label">TEST WHAT YOU'VE LEARNED</p>
+                <h1>Quick Internet Quiz</h1>
+                <p>Answer four questions about the technology behind the internet.</p>
+            </div>
+
+            <form class="quiz-form" id="quiz-form">
+                <fieldset class="quiz-question">
+                    <legend>1. What does DNS do?</legend>
+                    <label>
+                        <input type="radio" name="q1" value="translate" required>
+                        It translates domain names into IP addresses.
+                    </label>
+                    <label>
+                        <input type="radio" name="q1" value="store">
+                        It stores website files.
+                    </label>
+                    <label>
+                        <input type="radio" name="q1" value="secure">
+                        It encrypts every message on the internet.
+                    </label>
+                    <p class="quiz-feedback" id="q1-feedback" aria-live="polite"></p>
+                </fieldset>
+
+                <fieldset class="quiz-question">
+                    <legend>2. What does a web server do?</legend>
+                    <label>
+                        <input type="radio" name="q2" value="provide" required>
+                        It responds to requests with website resources or data.
+                    </label>
+                    <label>
+                        <input type="radio" name="q2" value="browse">
+                        It displays websites on your screen.
+                    </label>
+                    <label>
+                        <input type="radio" name="q2" value="address">
+                        It turns domain names into IP addresses.
+                    </label>
+                    <p class="quiz-feedback" id="q2-feedback" aria-live="polite"></p>
+                </fieldset>
+
+                <fieldset class="quiz-question">
+                    <legend>3. What does HTTPS help protect?</legend>
+                    <label>
+                        <input type="radio" name="q3" value="connection" required>
+                        The connection between your browser and a website.
+                    </label>
+                    <label>
+                        <input type="radio" name="q3" value="device">
+                        Your device from every possible virus.
+                    </label>
+                    <label>
+                        <input type="radio" name="q3" value="password">
+                        Your passwords from being forgotten.
+                    </label>
+                    <p class="quiz-feedback" id="q3-feedback" aria-live="polite"></p>
+                </fieldset>
+
+                <fieldset class="quiz-question">
+                    <legend>4. What is cloud computing?</legend>
+                    <label>
+                        <input type="radio" name="q4" value="services" required>
+                        Using computing services delivered over a network.
+                    </label>
+                    <label>
+                        <input type="radio" name="q4" value="weather">
+                        Predicting weather with a computer.
+                    </label>
+                    <label>
+                        <input type="radio" name="q4" value="backup">
+                        Saving every file only on your own device.
+                    </label>
+                    <p class="quiz-feedback" id="q4-feedback" aria-live="polite"></p>
+                </fieldset>
+
+                <div class="quiz-actions">
+                    <button class="hero-button" type="submit">Check Answers</button>
+                    <button class="quiz-reset" type="reset" hidden>Try Again</button>
+                </div>
+                <p class="quiz-result" id="quiz-result" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>INSIDE <span>THE INTERNET</span></h2>
+                <p>Exploring the technology and ideas powering our connected world.</p>
+            </div>
+
+            <nav class="footer-links" aria-label="Explore topics">
+                <h3>Explore topics</h3>
+                <a href="internet.html">How the Internet Works</a>
+                <a href="websites.html">Websites and Web Development</a>
+                <a href="servers.html">Servers and Databases</a>
+                <a href="cybersecurity.html">Cybersecurity</a>
+                <a href="emerging-tech.html">Emerging Technologies</a>
+                <a href="glossary.html">Technology Glossary</a>
+            </nav>
+
+            <nav class="footer-links" aria-label="Site links">
+                <h3>Site</h3>
+                <a href="index.html">Home</a>
+                <a href="quiz.html" aria-current="page">Quiz</a>
+                <a href="index.html#about">About</a>
+                <a href="signin.html">Sign In</a>
+            </nav>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span data-current-year></span> Inside the Internet. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>
