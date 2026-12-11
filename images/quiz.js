@@ -1,66 +1,61 @@
 const quizForm = document.getElementById("quiz-form");
 
 if (quizForm) {
-    const questions = [
-        {
-            name: "q1",
-            answer: "translate",
-            explanation: "DNS translates domain names into IP addresses.",
-        },
-        {
-            name: "q2",
-            answer: "provide",
-            explanation: "A web server responds to requests with website resources or data.",
-        },
-        {
-            name: "q3",
-            answer: "connection",
-            explanation: "HTTPS encrypts data sent between your browser and a website.",
-        },
-        {
-            name: "q4",
-            answer: "services",
-            explanation: "Cloud computing provides computing resources and services over a network.",
-        },
-    ];
-
     const result = document.getElementById("quiz-result");
     const resetButton = quizForm.querySelector(".quiz-reset");
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
 
-    quizForm.addEventListener("submit", (event) => {
+    quizForm.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (!quizForm.reportValidity()) {
+            return;
+        }
 
-        const answers = new FormData(quizForm);
-        let score = 0;
+        const submitButton = quizForm.querySelector('[type="submit"]');
+        submitButton.disabled = true;
+        result.textContent = "Checking your answers…";
 
-        questions.forEach((question) => {
-            const isCorrect = answers.get(question.name) === question.answer;
-            const feedback = document.getElementById(`${question.name}-feedback`);
-
-            if (isCorrect) {
-                score += 1;
+        try {
+            const response = await fetch(quizForm.dataset.submitUrl, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken,
+                },
+                body: JSON.stringify({
+                    answers: Object.fromEntries(new FormData(quizForm).entries()),
+                }),
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || "Your answers could not be checked.");
             }
 
-            feedback.className = `quiz-feedback ${isCorrect ? "is-correct" : "is-incorrect"}`;
-            feedback.textContent = `${isCorrect ? "Correct!" : "Not quite."} ${question.explanation}`;
-        });
-
-        result.textContent = `You scored ${score} out of ${questions.length}. ${
-            score === questions.length
-                ? "Excellent work!"
-                : "Review the explanations and try again."
-        }`;
-        resetButton.hidden = false;
+            Object.entries(data.feedback).forEach(([name, message]) => {
+                const feedback = document.getElementById(`${name}-feedback`);
+                feedback.className = `quiz-feedback ${message.startsWith("Correct!") ? "is-correct" : "is-incorrect"}`;
+                feedback.textContent = message;
+            });
+            result.textContent = `You scored ${data.score} out of ${data.total}.${data.saved ? " Your result has been saved to your progress." : " Sign in to save this result."}`;
+            if (!data.saved) {
+                const signInLink = document.createElement("a");
+                signInLink.href = "/login";
+                signInLink.textContent = " Sign in";
+                result.append(signInLink);
+            }
+            resetButton.hidden = false;
+        } catch (error) {
+            result.textContent = error.message;
+        } finally {
+            submitButton.disabled = false;
+        }
     });
 
     quizForm.addEventListener("reset", () => {
-        questions.forEach((question) => {
-            const feedback = document.getElementById(`${question.name}-feedback`);
-
+        quizForm.querySelectorAll(".quiz-feedback").forEach((feedback) => {
             feedback.className = "quiz-feedback";
             feedback.textContent = "";
         });
-
         result.textContent = "";
         resetButton.hidden = true;
     });

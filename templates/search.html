@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Search Lessons | Inside the Internet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="{{ url_for('home') }}">INSIDE <span>THE INTERNET</span></a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('quiz') }}">Quiz</a></li>
+                {% if current_user %}
+                    <li><a href="{{ url_for('progress') }}">My Progress</a></li>
+                    <li>
+                        <form class="inline-form" action="{{ url_for('logout') }}" method="post">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="nav-link-button" type="submit">Sign Out</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}">Sign In</a></li>
+                    <li><a href="{{ url_for('register') }}">Create Account</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main class="search-page">
+        <section class="search-panel" aria-labelledby="search-title">
+            <p class="section-label">LEARNING LIBRARY</p>
+            <h1 id="search-title">Search lessons</h1>
+            <form
+                class="search-form"
+                id="topic-search-form"
+                action="{{ url_for('search') }}"
+                method="get"
+                data-search-url="{{ url_for('search_api') }}"
+            >
+                <label class="visually-hidden" for="topic-search">Search lessons</label>
+                <input id="topic-search" name="q" type="search" value="{{ query }}" autocomplete="off">
+                <button class="hero-button" type="submit">Search</button>
+            </form>
+            <div class="search-results" id="topic-search-results" aria-live="polite"></div>
+        </section>
+
+        <section class="search-page-results" aria-live="polite">
+            {% if query %}
+                <h2>Results for “{{ query }}”</h2>
+                {% if results %}
+                    <div class="search-result-list">
+                        {% for lesson in results %}
+                            <a class="search-result-card" href="{{ url_for('lesson', slug=lesson.slug) }}">
+                                <span class="section-label">LESSON {{ "%02d"|format(lesson.position) }}</span>
+                                <h3>{{ lesson.title }}</h3>
+                                <p>{{ lesson.summary }}</p>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>No lessons matched. Try a topic such as DNS, security, or websites.</p>
+                {% endif %}
+            {% else %}
+                <p>Search lesson titles and explanations to find a topic.</p>
+            {% endif %}
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

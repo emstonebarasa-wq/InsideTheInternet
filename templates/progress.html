@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>My Progress | Inside the Internet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="{{ url_for('home') }}">INSIDE <span>THE INTERNET</span></a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('quiz') }}">Quiz</a></li>
+                <li>
+                    <form class="inline-form" action="{{ url_for('logout') }}" method="post">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="nav-link-button" type="submit">Sign Out</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="progress-page">
+        <section class="section-heading">
+            <p class="section-label">YOUR LEARNING JOURNEY</p>
+            <h1>{{ current_user.username }}'s Progress</h1>
+            <p>You have completed {{ completed_count }} of {{ lessons|length }} lessons.</p>
+            <div class="progress-track" role="progressbar"
+                aria-label="Lessons completed"
+                aria-valuemin="0"
+                aria-valuemax="{{ lessons|length }}"
+                aria-valuenow="{{ completed_count }}">
+                <span style="width: {{ (completed_count / lessons|length * 100) if lessons else 0 }}%"></span>
+            </div>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="flash-message flash-{{ category }}" role="status">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="progress-section" aria-labelledby="lessons-progress-title">
+            <h2 id="lessons-progress-title">Lessons</h2>
+            <div class="progress-lesson-list">
+                {% for lesson in lessons %}
+                    <article class="progress-lesson">
+                        <div>
+                            <h3><a href="{{ url_for('lesson', slug=lesson.slug) }}">{{ lesson.title }}</a></h3>
+                            <p>{{ lesson.summary }}</p>
+                        </div>
+                        {% if lesson.id in completed %}
+                            <span class="status-badge is-complete">Completed</span>
+                        {% else %}
+                            <span class="status-badge">Not started</span>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="progress-section" aria-labelledby="quiz-history-title">
+            <h2 id="quiz-history-title">Quiz results</h2>
+            {% if attempts %}
+                <div class="quiz-history">
+                    {% for attempt in attempts %}
+                        <article class="quiz-history-item">
+                            <p><strong>{{ attempt.score }} / {{ attempt.total }}</strong></p>
+                            <p>{{ attempt.completed_at.strftime("%b %d, %Y %H:%M") }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No saved quiz results yet. <a href="{{ url_for('quiz') }}">Take the quiz</a> to record your first score.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

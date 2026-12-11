@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inside the Internet</title>
-    <link rel="stylesheet" href="style.css?v=5">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -16,15 +17,29 @@
 
         <nav aria-label="Main navigation">
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
                 <li><a href="#topics">Topics</a></li>
-                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="{{ url_for('quiz') }}">Quiz</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="signin.html" class="signin-link">Sign In</a></li>
+                {% if current_user %}
+                    <li><a href="{{ url_for('progress') }}">My Progress</a></li>
+                    <li>
+                        <form class="inline-form" action="{{ url_for('logout') }}" method="post">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="nav-link-button" type="submit">Sign Out</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}" class="signin-link">Sign In</a></li>
+                    <li><a href="{{ url_for('register') }}">Create Account</a></li>
+                {% endif %}
             </ul>
         </nav>
     </header>
 
+    <div class="page-messages">
+        {% include "_flash_messages.html" %}
+    </div>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
@@ -55,6 +70,31 @@
     </section>
 
 
+    <section class="search-section" aria-labelledby="search-title">
+        <div class="search-panel">
+            <p class="section-label">FIND A LESSON</p>
+            <h2 id="search-title">What would you like to learn?</h2>
+            <form
+                class="search-form"
+                id="topic-search-form"
+                action="{{ url_for('search') }}"
+                method="get"
+                data-search-url="{{ url_for('search_api') }}"
+            >
+                <label class="visually-hidden" for="topic-search">Search lessons</label>
+                <input
+                    id="topic-search"
+                    name="q"
+                    type="search"
+                    placeholder="Try “DNS” or “cybersecurity”"
+                    autocomplete="off"
+                >
+                <button class="hero-button" type="submit">Search</button>
+            </form>
+            <div class="search-results" id="topic-search-results" aria-live="polite"></div>
+        </div>
+    </section>
+
     <!-- Topics Section -->
     <section class="topics-section" id="topics">
 
@@ -70,92 +110,21 @@
 
         <div class="topics-container">
 
-            <!-- Topic 1 -->
-            <div class="topic-card">
-                <img src="internet-background.png" alt="A glowing globe connected across the world" loading="lazy">
-                <div class="topic-card-content">
-                    <div class="topic-number">01</div>
-                    <h3>How the Internet Works</h3>
-                    <p>
-                        Understand how computers communicate,
-                        how information travels and how websites
-                        reach your screen.
-                    </p>
-                    <a href="internet.html">Explore Topic →</a>
+            {% for lesson in lessons %}
+                <div class="topic-card">
+                    <img
+                        src="{{ url_for('static', filename=lesson.image_filename) }}"
+                        alt="{{ lesson.title }}"
+                        loading="lazy"
+                    >
+                    <div class="topic-card-content">
+                        <div class="topic-number">{{ "%02d"|format(lesson.position) }}</div>
+                        <h3>{{ lesson.title }}</h3>
+                        <p>{{ lesson.summary }}</p>
+                        <a href="{{ url_for('lesson', slug=lesson.slug) }}">Explore Topic →</a>
+                    </div>
                 </div>
-            </div>
-
-
-            <!-- Topic 2 -->
-            <div class="topic-card">
-                <img src="images/image4.png" alt="People using connected screens and online tools" loading="lazy">
-                <div class="topic-card-content">
-                    <div class="topic-number">02</div>
-                    <h3>Websites and Web Development</h3>
-                    <p>
-                        Discover how websites are created using
-                        HTML, CSS, JavaScript and other technologies.
-                    </p>
-                    <a href="websites.html">Explore Topic →</a>
-                </div>
-            </div>
-
-
-            <!-- Topic 3 -->
-            <div class="topic-card">
-                <img src="images/topic-servers.jpg" alt="Servers, computers, and cloud services connected in a network" loading="lazy">
-                <div class="topic-card-content">
-                    <div class="topic-number">03</div>
-                    <h3>Servers and Databases</h3>
-                    <p>
-                        Understand where online information is stored
-                        and how applications retrieve it.
-                    </p>
-                    <a href="servers.html">Explore Topic →</a>
-                </div>
-            </div>
-
-
-            <!-- Topic 4 -->
-            <div class="topic-card">
-                <img src="cybersecurity.png" alt="A digital shield and lock representing cybersecurity" loading="lazy">
-                <div class="topic-card-content">
-                    <div class="topic-number">04</div>
-                    <h3>Cybersecurity</h3>
-                    <p>
-                        Learn about online security, digital privacy
-                        and protecting information.
-                    </p>
-                    <a href="cybersecurity.html">Explore Topic →</a>
-                </div>
-            </div>
-
-
-            <!-- Topic 5 -->
-            <div class="topic-card">
-                <img src="images/The-rise-of-internet-culture.png.jpg" alt="People communicating and sharing through connected devices" loading="lazy">
-                <div class="topic-card-content">
-                    <div class="topic-number">05</div>
-                    <h3>Emerging Technologies</h3>
-                    <p>
-                        Discover AI, cloud computing and connected devices.
-                    </p>
-                    <a href="emerging-tech.html">Explore Topic →</a>
-                </div>
-            </div>
-
-            <!-- Topic 6 -->
-            <div class="topic-card">
-                <img src="images/topic-glossary.svg" alt="An open reference book with a digital term symbol" loading="lazy">
-                <div class="topic-card-content">
-                    <div class="topic-number">06</div>
-                    <h3>Technology Glossary</h3>
-                    <p>
-                        Look up essential terms used across the digital world.
-                    </p>
-                    <a href="glossary.html">Explore Topic →</a>
-                </div>
-            </div>
+            {% endfor %}
 
         </div>
 
@@ -172,6 +141,12 @@
                 Explore the systems, tools and ideas that shape the web.
             </p>
             <a href="#topics" class="hero-button">Explore all topics →</a>
+            {% if current_user %}
+                <p class="progress-message">
+                    You have completed {{ completed_count }} of {{ lesson_count }} lessons.
+                    <a href="{{ url_for('progress') }}">View your progress</a>
+                </p>
+            {% endif %}
         </div>
     </section>
 
@@ -184,14 +159,16 @@
                 <p>Exploring the technology and ideas powering our connected world.</p>
             </div>
 
-            
-
             <nav class="footer-links" aria-label="Site links">
                 <h3>Site</h3>
                 <a href="#home">Home</a>
-                <a href="quiz.html">Quiz</a>
+                <a href="{{ url_for('quiz') }}">Quiz</a>
                 <a href="#about">About</a>
-                <a href="signin.html">Sign In</a>
+                {% if current_user %}
+                    <a href="{{ url_for('progress') }}">My Progress</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Sign In</a>
+                {% endif %}
             </nav>
         </div>
 
@@ -200,6 +177,6 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

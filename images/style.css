@@ -81,7 +81,7 @@ header {
             rgba(7, 15, 30, 0.65),
             rgba(7, 15, 30, 0.15)
         ),
-        url("images/image4.png");
+        url("image4.png");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -837,5 +837,254 @@ body:has(.topic-hero) nav a:hover {
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+.inline-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.nav-link-button {
+    background: none;
+    border: 0;
+    color: #cbd5e1;
+    cursor: pointer;
+    font: inherit;
+    padding: 8px 0;
+}
+
+.nav-link-button:hover {
+    color: #60a5fa;
+}
+
+.search-section {
+    background: #0b1220;
+    padding: 55px 8%;
+}
+
+.search-panel {
+    margin: 0 auto;
+    max-width: 900px;
+}
+
+.search-panel h1,
+.search-panel h2 {
+    margin-bottom: 20px;
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+}
+
+.search-form input {
+    background: #172640;
+    border: 1px solid #385071;
+    border-radius: 6px;
+    color: #fff;
+    flex: 1;
+    font: inherit;
+    min-width: 0;
+    padding: 14px 16px;
+}
+
+.search-results {
+    color: #cbd5e1;
+    margin-top: 16px;
+}
+
+.search-result-list {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    list-style: none;
+    margin-top: 18px;
+}
+
+.search-result-list li {
+    min-width: 0;
+}
+
+.search-result-card {
+    background: #16263d;
+    border: 1px solid #263b5a;
+    border-radius: 8px;
+    color: #fff;
+    display: block;
+    padding: 18px;
+    text-decoration: none;
+}
+
+.search-result-card:hover,
+.search-result-card:focus-visible {
+    border-color: #60a5fa;
+}
+
+.search-result-card h3 {
+    margin: 8px 0;
+}
+
+.search-result-card p,
+.search-result-card span:not(.section-label) {
+    color: #aab8cc;
+    line-height: 1.6;
+}
+
+.search-page,
+.progress-page {
+    margin: 0 auto;
+    max-width: 1100px;
+    min-height: 70vh;
+    padding: 70px 6%;
+}
+
+.search-page-results,
+.progress-section {
+    margin-top: 45px;
+}
+
+.search-page-results h2,
+.progress-section h2 {
+    margin-bottom: 18px;
+}
+
+.lesson-progress {
+    align-items: center;
+    background: #101b30;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+    padding: 45px 8%;
+}
+
+.lesson-progress h2 {
+    margin: 0 0 10px;
+}
+
+.progress-message {
+    color: #aab8cc;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.progress-lesson-list,
+.quiz-history {
+    display: grid;
+    gap: 12px;
+}
+
+.progress-lesson,
+.quiz-history-item {
+    align-items: center;
+    background: #16263d;
+    border: 1px solid #263b5a;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    padding: 18px 22px;
+}
+
+.progress-lesson h3 {
+    margin-bottom: 6px;
+}
+
+.progress-lesson p,
+.quiz-history-item p:last-child {
+    color: #aab8cc;
+    line-height: 1.6;
+}
+
+.status-badge {
+    border: 1px solid #64748b;
+    border-radius: 999px;
+    color: #cbd5e1;
+    font-size: 13px;
+    padding: 6px 12px;
+    white-space: nowrap;
+}
+
+.status-badge.is-complete {
+    border-color: #22c55e;
+    color: #86efac;
+}
+
+.progress-track {
+    background: #263b5a;
+    border-radius: 999px;
+    height: 12px;
+    margin: 24px auto 0;
+    max-width: 700px;
+    overflow: hidden;
+}
+
+.progress-track span {
+    background: #3b82f6;
+    display: block;
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.auth-form input {
+    background-color: #172640;
+    border: 1px solid #263b5a;
+    border-radius: 6px;
+    color: #fff;
+    font: inherit;
+    padding: 14px;
+}
+
+.auth-form button {
+    margin-top: 12px;
+}
+
+.flash-message {
+    border-radius: 6px;
+    margin: 16px 0;
+    padding: 12px 16px;
+}
+
+.flash-success {
+    background: #123523;
+    color: #bbf7d0;
+}
+
+.flash-error {
+    background: #451a1a;
+    color: #fecaca;
+}
+
+.visually-hidden {
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+@media (max-width: 600px) {
+    .search-section {
+        padding: 45px 5%;
+    }
+
+    .search-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .lesson-progress {
+        padding: 40px 5%;
     }
 }

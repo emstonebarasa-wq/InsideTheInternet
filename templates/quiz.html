@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Internet Quiz | Inside the Internet</title>
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -13,97 +15,72 @@
 
         <nav aria-label="Main navigation">
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
                 <li><a href="index.html#topics">Topics</a></li>
-                <li><a href="quiz.html" aria-current="page">Quiz</a></li>
+                <li><a href="{{ url_for('quiz') }}" aria-current="page">Quiz</a></li>
                 <li><a href="index.html#about">About</a></li>
-                <li><a href="signin.html" class="signin-link">Sign In</a></li>
+                {% if current_user %}
+                    <li><a href="{{ url_for('progress') }}">My Progress</a></li>
+                    <li>
+                        <form class="inline-form" action="{{ url_for('logout') }}" method="post">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="nav-link-button" type="submit">Sign Out</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}" class="signin-link">Sign In</a></li>
+                    <li><a href="{{ url_for('register') }}">Create Account</a></li>
+                {% endif %}
             </ul>
         </nav>
     </header>
 
     <main>
         <section class="quiz-section">
+            {% include "_flash_messages.html" %}
             <div class="section-heading">
                 <p class="section-label">TEST WHAT YOU'VE LEARNED</p>
                 <h1>Quick Internet Quiz</h1>
                 <p>Answer four questions about the technology behind the internet.</p>
             </div>
 
-            <form class="quiz-form" id="quiz-form">
-                <fieldset class="quiz-question">
-                    <legend>1. What does DNS do?</legend>
-                    <label>
-                        <input type="radio" name="q1" value="translate" required>
-                        It translates domain names into IP addresses.
-                    </label>
-                    <label>
-                        <input type="radio" name="q1" value="store">
-                        It stores website files.
-                    </label>
-                    <label>
-                        <input type="radio" name="q1" value="secure">
-                        It encrypts every message on the internet.
-                    </label>
-                    <p class="quiz-feedback" id="q1-feedback" aria-live="polite"></p>
-                </fieldset>
-
-                <fieldset class="quiz-question">
-                    <legend>2. What does a web server do?</legend>
-                    <label>
-                        <input type="radio" name="q2" value="provide" required>
-                        It responds to requests with website resources or data.
-                    </label>
-                    <label>
-                        <input type="radio" name="q2" value="browse">
-                        It displays websites on your screen.
-                    </label>
-                    <label>
-                        <input type="radio" name="q2" value="address">
-                        It turns domain names into IP addresses.
-                    </label>
-                    <p class="quiz-feedback" id="q2-feedback" aria-live="polite"></p>
-                </fieldset>
-
-                <fieldset class="quiz-question">
-                    <legend>3. What does HTTPS help protect?</legend>
-                    <label>
-                        <input type="radio" name="q3" value="connection" required>
-                        The connection between your browser and a website.
-                    </label>
-                    <label>
-                        <input type="radio" name="q3" value="device">
-                        Your device from every possible virus.
-                    </label>
-                    <label>
-                        <input type="radio" name="q3" value="password">
-                        Your passwords from being forgotten.
-                    </label>
-                    <p class="quiz-feedback" id="q3-feedback" aria-live="polite"></p>
-                </fieldset>
-
-                <fieldset class="quiz-question">
-                    <legend>4. What is cloud computing?</legend>
-                    <label>
-                        <input type="radio" name="q4" value="services" required>
-                        Using computing services delivered over a network.
-                    </label>
-                    <label>
-                        <input type="radio" name="q4" value="weather">
-                        Predicting weather with a computer.
-                    </label>
-                    <label>
-                        <input type="radio" name="q4" value="backup">
-                        Saving every file only on your own device.
-                    </label>
-                    <p class="quiz-feedback" id="q4-feedback" aria-live="polite"></p>
-                </fieldset>
+            <form
+                class="quiz-form"
+                id="quiz-form"
+                method="post"
+                action="{{ url_for('quiz') }}"
+                data-submit-url="{{ url_for('submit_quiz') }}"
+            >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                {% for question in questions %}
+                    <fieldset class="quiz-question">
+                        <legend>{{ loop.index }}. {{ question.prompt }}</legend>
+                        {% for value, label in question.options %}
+                            <label>
+                                <input type="radio" name="{{ question.name }}" value="{{ value }}" required>
+                                {{ label }}
+                            </label>
+                        {% endfor %}
+                        <p class="quiz-feedback" id="{{ question.name }}-feedback" aria-live="polite">
+                            {{ feedback.get(question.name, "") }}
+                        </p>
+                    </fieldset>
+                {% endfor %}
 
                 <div class="quiz-actions">
                     <button class="hero-button" type="submit">Check Answers</button>
                     <button class="quiz-reset" type="reset" hidden>Try Again</button>
                 </div>
-                <p class="quiz-result" id="quiz-result" role="status" aria-live="polite"></p>
+                <p class="quiz-result" id="quiz-result" role="status" aria-live="polite">
+                    {% if result %}
+                        You scored {{ result.score }} out of {{ result.total }}.
+                        {% if saved %}
+                            Your result has been saved to your progress.
+                        {% else %}
+                            <a href="{{ url_for('login') }}">Sign in</a> to save this result.
+                        {% endif %}
+                    {% endif %}
+                </p>
             </form>
         </section>
     </main>
@@ -117,20 +94,21 @@
 
             <nav class="footer-links" aria-label="Explore topics">
                 <h3>Explore topics</h3>
-                <a href="internet.html">How the Internet Works</a>
-                <a href="websites.html">Websites and Web Development</a>
-                <a href="servers.html">Servers and Databases</a>
-                <a href="cybersecurity.html">Cybersecurity</a>
-                <a href="emerging-tech.html">Emerging Technologies</a>
-                <a href="glossary.html">Technology Glossary</a>
+                {% for lesson in lessons %}
+                    <a href="{{ url_for('lesson', slug=lesson.slug) }}">{{ lesson.title }}</a>
+                {% endfor %}
             </nav>
 
             <nav class="footer-links" aria-label="Site links">
                 <h3>Site</h3>
-                <a href="index.html">Home</a>
-                <a href="quiz.html" aria-current="page">Quiz</a>
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('quiz') }}" aria-current="page">Quiz</a>
                 <a href="index.html#about">About</a>
-                <a href="signin.html">Sign In</a>
+                {% if current_user %}
+                    <a href="{{ url_for('progress') }}">My Progress</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Sign In</a>
+                {% endif %}
             </nav>
         </div>
 
@@ -139,7 +117,7 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
-    <script src="quiz.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='quiz.js') }}"></script>
 </body>
 </html>

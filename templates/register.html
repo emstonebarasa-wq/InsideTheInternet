@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Create Account | Inside the Internet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="{{ url_for('home') }}">INSIDE <span>THE INTERNET</span></a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('login') }}">Sign In</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="signin-page">
+        <section class="signin-card" aria-labelledby="register-title">
+            <p class="section-label">START LEARNING</p>
+            <h1 id="register-title">Create Account</h1>
+            <p class="signin-description">Create an account to save completed lessons and quiz results.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="flash-message flash-{{ category }}" role="alert">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form id="register-form" class="auth-form" action="{{ url_for('register') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="username">Username</label>
+                <input
+                    id="username"
+                    name="username"
+                    type="text"
+                    minlength="3"
+                    maxlength="32"
+                    pattern="[A-Za-z0-9_]+"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <label for="confirm-password">Confirm password</label>
+                <input
+                    id="confirm-password"
+                    name="confirm_password"
+                    type="password"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button class="hero-button" type="submit">Create Account</button>
+            </form>
+
+            <p class="signin-description">
+                Already have an account? <a href="{{ url_for('login') }}">Sign in</a>.
+            </p>
+            <a class="back-link" href="{{ url_for('home') }}">← Back to Homepage</a>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='signin.js') }}"></script>
+</body>
+</html>

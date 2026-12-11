@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
     <title>Understanding Websites | Inside the Internet</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <header>
@@ -13,17 +14,23 @@
             <a href="index.html">Home</a>
             <a href="index.html#topics">Topics</a>
             <a href="index.html#about">About</a>
-            <a href="signin.html" class="signin-link">Sign In</a>
+            {% if current_user %}
+                <a href="{{ url_for('progress') }}">My Progress</a>
+                <form class="inline-form" action="{{ url_for('logout') }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="nav-link-button" type="submit">Sign Out</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="signin-link">Sign In</a>
+                <a href="{{ url_for('register') }}">Create Account</a>
+            {% endif %}
         </nav>
     </header>
 
     <section class="topic-hero">
-        <p>TOPIC 02</p>
-        <h1>Understanding Websites</h1>
-        <p>
-            See how domains, browsers, URLs and hosting work
-            together to bring pages to your screen.
-        </p>
+        <p>TOPIC {{ "%02d"|format(lesson.position) }}</p>
+        <h1>{{ lesson.title }}</h1>
+        <p>{{ lesson.summary }}</p>
     </section>
 
     <section class="topic-intro">
@@ -90,5 +97,6 @@
             </div>
         </div>
     </section>
+    {% include "_lesson_progress.html" %}
 </body>
 </html>

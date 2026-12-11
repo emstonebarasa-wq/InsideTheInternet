@@ -1,9 +1,15 @@
-const signinForm = document.getElementById('signin-form');
-const signinMessage = document.getElementById('signin-message');
+const registerForm = document.getElementById("register-form");
 
-signinForm.addEventListener('submit', function (event) {
-    event.preventDefault();
+if (registerForm) {
+    const password = document.getElementById("password");
+    const confirmation = document.getElementById("confirm-password");
 
-    const username = document.getElementById('username').value.trim();
-    signinMessage.textContent = `Welcome, ${username}! Sign-in demo completed.`;
-});
+    function validatePasswords() {
+        confirmation.setCustomValidity(
+            password.value === confirmation.value ? "" : "Passwords must match."
+        );
+    }
+
+    password.addEventListener("input", validatePasswords);
+    confirmation.addEventListener("input", validatePasswords);
+}

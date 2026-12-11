@@ -1,0 +1,27 @@
+<section class="lesson-progress" aria-labelledby="lesson-progress-title">
+    <div>
+        {% include "_flash_messages.html" %}
+        <p class="section-label">YOUR LEARNING JOURNEY</p>
+        <h2 id="lesson-progress-title">Track this lesson</h2>
+        {% if current_user %}
+            {% if is_completed %}
+                <p class="progress-message">You have completed this lesson.</p>
+            {% else %}
+                <p class="progress-message">Mark this lesson complete when you are ready.</p>
+            {% endif %}
+        {% else %}
+            <p class="progress-message">
+                <a href="{{ url_for('login') }}">Sign in</a> to save your lesson progress.
+            </p>
+        {% endif %}
+    </div>
+    {% if current_user and not is_completed %}
+        <form action="{{ url_for('complete_lesson', slug=lesson.slug) }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="hero-button" type="submit">Mark as complete</button>
+        </form>
+    {% endif %}
+    {% if current_user and is_completed %}
+        <a class="hero-button" href="{{ url_for('progress') }}">View my progress</a>
+    {% endif %}
+</section>

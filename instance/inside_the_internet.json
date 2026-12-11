@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "id": 1,
+      "username": "emstonebarasa",
+      "password_hash": "scrypt:32768:8:1$T438sCWOv6IFNq98$e2e2b2e500d12e715ced9569b0cb2d3a79cf336cd3da5e888be80d3aad38596f82885f67fe5b645ca958effcf1db732ab970bad59c253989032aec4e4d13e4cf",
+      "created_at": "2026-12-11 06:43:28.445704"
+    }
+  ],
+  "lessons": [
+    {
+      "id": 1,
+      "slug": "internet",
+      "title": "How the Internet Works",
+      "summary": "Discover how connected devices communicate and how information reaches your screen.",
+      "content": "The internet is a worldwide network of connected computers and devices. Your device sends a request through a router and network provider. DNS finds the server address for a domain, and the server returns the requested website resources using protocols such as HTTPS.",
+      "template_name": "internet.html",
+      "image_filename": "internet-background.png",
+      "position": 1
+    },
+    {
+      "id": 2,
+      "slug": "websites",
+      "title": "Websites and Web Development",
+      "summary": "Learn how browsers, URLs, servers, HTML, CSS and JavaScript work together.",
+      "content": "A website is a collection of linked resources served over the internet. A browser requests a URL from a server, DNS resolves the domain, and the browser renders the response. HTML provides structure, CSS appearance, and JavaScript interaction.",
+      "template_name": "websites.html",
+      "image_filename": "image4.png",
+      "position": 2
+    },
+    {
+      "id": 3,
+      "slug": "servers",
+      "title": "Servers and Databases",
+      "summary": "Understand where online information is stored and how applications retrieve it.",
+      "content": "A server provides resources or services to clients. Databases organize structured information such as profiles and learning progress. Applications validate requests, query a database, and return a response.",
+      "template_name": "servers.html",
+      "image_filename": "topic-servers.jpg",
+      "position": 3
+    },
+    {
+      "id": 4,
+      "slug": "cybersecurity",
+      "title": "Cybersecurity",
+      "summary": "Explore digital privacy, security, and ways to protect information online.",
+      "content": "Cybersecurity protects digital systems and data. Confidentiality limits who can view information, integrity keeps it accurate, and availability keeps systems usable. Unique passwords, multifactor authentication, updates, and careful link verification help reduce risk.",
+      "template_name": "cybersecurity.html",
+      "image_filename": "cybersecurity.png",
+      "position": 4
+    },
+    {
+      "id": 5,
+      "slug": "emerging-tech",
+      "title": "Emerging Technologies",
+      "summary": "Explore artificial intelligence, cloud computing, and connected devices.",
+      "content": "Artificial intelligence identifies patterns in data to make predictions or generate content. Cloud computing provides scalable resources over the internet, while Internet of Things devices collect and exchange data.",
+      "template_name": "emerging-tech.html",
+      "image_filename": "The-rise-of-internet-culture.png.jpg",
+      "position": 5
+    },
+    {
+      "id": 6,
+      "slug": "glossary",
+      "title": "Technology Glossary",
+      "summary": "Find clear explanations of important terms used across the digital world.",
+      "content": "Explore core terms including bandwidth, browser, cloud computing, DNS, domain, encryption, internet, IP address, server, URL, and website.",
+      "template_name": "glossary.html",
+      "image_filename": "topic-glossary.svg",
+      "position": 6
+    }
+  ],
+  "lesson_progress": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "lesson_id": 1,
+      "completed_at": "2026-12-11 06:43:43.049436"
+    }
+  ],
+  "quiz_attempts": []
+}
